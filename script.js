@@ -184,7 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const drawerClose = document.getElementById('drawerClose');
   const mobileDrawer = document.getElementById('mobileDrawer');
   const mobileOverlay = document.getElementById('mobileOverlay');
-  const drawerLinks = document.querySelectorAll('.drawer-link');
+  const drawerLinks = document.querySelectorAll('.drawer-link, .drawer-close-trigger');
 
   function toggleMobileMenu(open) {
     if (!mobileDrawer || !mobileOverlay) return;
@@ -579,56 +579,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ==========================================================================
-     6B. ON-WEB CV PREVIEW & DOWNLOAD MODAL
-     ========================================================================== */
-  const cvModalBackdrop = document.getElementById('cvModalBackdrop');
-  const cvModalClose = document.getElementById('cvModalClose');
-  const cvModalIframe = document.getElementById('cvModalIframe');
-  const openCvTriggers = document.querySelectorAll('[data-open-cv-modal]');
-
-  function openCvModal() {
-    if (!cvModalBackdrop) return;
-    // Close mobile navigation drawer first if open
-    toggleMobileMenu(false);
-
-    // Lazy-load the embedded PDF iframe on first preview
-    if (cvModalIframe && !cvModalIframe.getAttribute('src')) {
-      const pdfSrc = cvModalIframe.getAttribute('data-src');
-      if (pdfSrc) cvModalIframe.setAttribute('src', pdfSrc);
-    }
-
-    cvModalBackdrop.classList.add('open');
-    cvModalBackdrop.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeCvModal() {
-    if (!cvModalBackdrop) return;
-    cvModalBackdrop.classList.remove('open');
-    cvModalBackdrop.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  openCvTriggers.forEach((trigger) => {
-    trigger.addEventListener('click', (e) => {
-      // Allow Ctrl/Cmd/Middle-click to natively open the PDF preview in a new tab
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
-      e.preventDefault();
-      openCvModal();
-    });
-  });
-
-  if (cvModalClose) {
-    cvModalClose.addEventListener('click', closeCvModal);
-  }
-
-  if (cvModalBackdrop) {
-    cvModalBackdrop.addEventListener('click', (e) => {
-      if (e.target === cvModalBackdrop) closeCvModal();
-    });
-  }
-
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (screenLightbox && screenLightbox.classList.contains('open')) {
@@ -637,9 +587,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (caseModalBackdrop && caseModalBackdrop.classList.contains('open')) {
         closeCaseModal();
-      }
-      if (cvModalBackdrop && cvModalBackdrop.classList.contains('open')) {
-        closeCvModal();
       }
     }
   });
@@ -849,15 +796,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
   revealFrames.forEach((frame) => frameObserver.observe(frame));
 
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (backToTopBtn) {
-        backToTopBtn.classList.toggle('visible', window.scrollY > 520);
+  const navbarEl = document.getElementById('navbar');
+  const navLinks = document.querySelectorAll('.ed-nav-link');
+  const trackedSections = ['work', 'service', 'experience', 'credentials', 'contact']
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  const updateScrollUI = () => {
+    const scrollY = window.scrollY;
+    if (navbarEl) {
+      navbarEl.classList.toggle('is-scrolled', scrollY > 24);
+    }
+    if (backToTopBtn) {
+      backToTopBtn.classList.toggle('visible', scrollY > 520);
+    }
+
+    let currentId = '';
+    const offset = scrollY + 180;
+    trackedSections.forEach((sec) => {
+      if (offset >= sec.offsetTop) {
+        currentId = sec.id;
       }
-    },
-    { passive: true }
-  );
+    });
+    navLinks.forEach((link) => {
+      const targetId = (link.getAttribute('href') || '').replace('#', '');
+      link.classList.toggle('active', Boolean(currentId) && targetId === currentId);
+    });
+  };
+
+  updateScrollUI();
+  window.addEventListener('scroll', updateScrollUI, { passive: true });
 
   if (backToTopBtn) {
     backToTopBtn.addEventListener('click', () => {

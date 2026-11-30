@@ -1,0 +1,303 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Project: emmanuel-portfolio-ai (Cloud Firestore Standard edition, (default))
+// Purpose: Portfolio AI chatbot & private owner chat inbox.
+//
+// Auth Identities:
+//   - Portfolio Owner: Google Sign-In with verified email
+//     'addaebemmanuel@gmail.com' (email_verified == true).
+//   - Visitor: Firebase Anonymous Auth (request.auth != null).
+//
+// Collection: chat_sessions/{sessionId}
+// Document ID: Client-generated or Firestore auto-ID (1..128 chars)
+// Fields (all required; strict whitelist via hasOnly):
+//   - visitorUid: string (1..128 chars, required, immutable)
+//       Must equal request.auth.uid on create; unchanged on update.
+//   - visitorName: string (0..80 chars, required)
+//       Optional display name provided by the visitor ("" if unset).
+//   - visitorEmail: string (0..120 chars, required)
+//       "" or a valid email address provided by the visitor.
+//   - visitorContext: string (0..160 chars, required)
+//       Optional role/company/inquiry context ("" if unset).
+//   - firstMessage: string (0..300 chars, required)
+//       Preview snippet of the first message in the session.
+//   - lastMessage: string (0..300 chars, required)
+//       Preview snippet of the most recent message in the session.
+//   - lastRole: string (required, enum: 'user' | 'assistant')
+//       Role of the most recent message in the session.
+//   - messageCount: int (required, 0..200, monotonic non-decreasing on visitor update)
+//       Running count of messages recorded in the session.
+//   - status: string (required, enum: 'unread' | 'read' | 'archived')
+//       Must be 'unread' on create. Owner may transition freely between
+//       'unread', 'read', and 'archived'. Visitor may keep 'unread'/'read'
+//       or resurface 'read' -> 'unread', and may never set or edit 'archived'.
+//   - createdAt: timestamp (required, immutable, == request.time on create)
+//   - updatedAt: timestamp (required, == request.time on create and update)
+//
+// Subcollection: chat_sessions/{sessionId}/messages/{messageId}
+// Document ID: Client-generated or Firestore auto-ID (1..128 chars)
+// Fields (all required; strict whitelist via hasOnly; append-only immutable):
+//   - visitorUid: string (1..128 chars, required)
+//       Must equal request.auth.uid and parent session's visitorUid.
+//   - role: string (required, enum: 'user' | 'assistant')
+//   - text: string (1..4000 chars, required)
+//   - source: string (required, enum: 'visitor' | 'gemini' | 'fallback')
+//       Cross-validated: role == 'user' requires source == 'visitor';
+//       role == 'assistant' requires source in ['gemini', 'fallback'].
+//   - createdAt: timestamp (required, == request.time on create)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the caller is authenticated (anonymous visitor or Google owner)
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the caller is the single verified portfolio owner
+    // Guards token key presence so anonymous auth tokens never trigger undefined-key errors
+    function isOwner() {
+      return isAuthenticated() &&
+        'email' in request.auth.token &&
+        'email_verified' in request.auth.token &&
+        request.auth.token.email == 'addaebemmanuel@gmail.com' &&
+        request.auth.token.email_verified == true;
+    }
+
+    // Check if the caller owns the existing session document
+    function isSessionDocOwner() {
+      return isAuthenticated() &&
+        resource != null &&
+        resource.data.visitorUid == request.auth.uid;
+    }
+
+    // Verify visitorUid matches caller on create
+    function uidUnchanged() {
+      return 'visitorUid' in request.resource.data &&
+        request.resource.data.visitorUid == request.auth.uid;
+    }
+
+    // Verify visitorUid is not modified on update
+    function uidNotModified() {
+      return 'visitorUid' in request.resource.data &&
+        resource != null &&
+        request.resource.data.visitorUid == resource.data.visitorUid;
+    }
+
+    // Validate all required keys exist on incoming document
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate no extraneous keys exist on incoming document
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate listed fields were not modified on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate document ID length bounds
+    function isValidDocId(docId) {
+      return docId is string && docId.size() > 0 && docId.size() <= 128;
+    }
+
+    // Validate string type and inclusive length bounds
+    function isValidStringLength(value, minLen, maxLen) {
+      return value is string &&
+        value.size() >= minLen &&
+        value.size() <= maxLen;
+    }
+
+    // Validate standard email address format (RE2 double-escaped dot)
+    function isValidEmail(email) {
+      return email is string &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // Build path to the parent chat session document
+    function sessionPath(sessionId) {
+      return /databases/$(database)/documents/chat_sessions/$(sessionId);
+    }
+
+    // Check parent session existence (used on reads)
+    function parentSessionExists(sessionId) {
+      return exists(sessionPath(sessionId));
+    }
+
+    // Fetch parent session document (used on reads)
+    function getParentSession(sessionId) {
+      return get(sessionPath(sessionId));
+    }
+
+    // Check if caller is the visitor who owns the parent session (used on reads)
+    function isParentSessionVisitor(sessionId) {
+      return isAuthenticated() &&
+        parentSessionExists(sessionId) &&
+        getParentSession(sessionId).data.visitorUid == request.auth.uid;
+    }
+
+    // Verify parent session exists (or is created in the same atomic batch),
+    // belongs to caller, is not archived, and is within messageCount cap
+    function canCreateMessageInParentSession(sessionId) {
+      let parent = sessionPath(sessionId);
+      return isAuthenticated() &&
+        existsAfter(parent) &&
+        getAfter(parent).data.visitorUid == request.auth.uid &&
+        getAfter(parent).data.status != 'archived' &&
+        getAfter(parent).data.messageCount <= 200;
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function isValidChatSession(data) {
+      let allowedFields = [
+        'visitorUid',
+        'visitorName',
+        'visitorEmail',
+        'visitorContext',
+        'firstMessage',
+        'lastMessage',
+        'lastRole',
+        'messageCount',
+        'status',
+        'createdAt',
+        'updatedAt'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+        hasRequiredFields(allowedFields) &&
+        isValidStringLength(data.visitorUid, 1, 128) &&
+        isValidStringLength(data.visitorName, 0, 80) &&
+        isValidStringLength(data.visitorEmail, 0, 120) &&
+        (data.visitorEmail.size() == 0 || isValidEmail(data.visitorEmail)) &&
+        isValidStringLength(data.visitorContext, 0, 160) &&
+        isValidStringLength(data.firstMessage, 0, 300) &&
+        isValidStringLength(data.lastMessage, 0, 300) &&
+        data.lastRole is string &&
+        data.lastRole in ['user', 'assistant'] &&
+        data.messageCount is int &&
+        data.messageCount >= 0 &&
+        data.messageCount <= 200 &&
+        data.status is string &&
+        data.status in ['unread', 'read', 'archived'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Owner inbox status triage update: only 'status' and 'updatedAt' may change
+    function isValidOwnerSessionUpdate() {
+      return isOwner() &&
+        isValidChatSession(request.resource.data) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        request.resource.data.updatedAt == request.time;
+    }
+
+    // Visitor session update: preserves ownership/createdAt, blocks archiving or
+    // modifying archived sessions, enforces monotonic messageCount and server timestamp
+    function isValidVisitorSessionUpdate() {
+      return isSessionDocOwner() &&
+        isValidChatSession(request.resource.data) &&
+        uidNotModified() &&
+        areImmutableFieldsUnchanged(['visitorUid', 'createdAt']) &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        resource.data.status != 'archived' &&
+        request.resource.data.status in ['unread', resource.data.status] &&
+        request.resource.data.status != 'archived' &&
+        request.resource.data.messageCount >= resource.data.messageCount &&
+        request.resource.data.updatedAt == request.time;
+    }
+
+    function isValidChatMessage(data) {
+      let allowedFields = [
+        'visitorUid',
+        'role',
+        'text',
+        'source',
+        'createdAt'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+        hasRequiredFields(allowedFields) &&
+        isValidStringLength(data.visitorUid, 1, 128) &&
+        data.role is string &&
+        data.role in ['user', 'assistant'] &&
+        isValidStringLength(data.text, 1, 4000) &&
+        data.source is string &&
+        data.source in ['visitor', 'gemini', 'fallback'] &&
+        (
+          (data.role == 'user' && data.source == 'visitor') ||
+          (data.role == 'assistant' && data.source in ['gemini', 'fallback'])
+        ) &&
+        data.createdAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /chat_sessions/{sessionId} {
+      // Single-document fetch: owner or the visitor who created the session
+      allow get: if isOwner() || isSessionDocOwner();
+
+      // Collection queries: owner inbox only (visitors may never list sessions)
+      allow list: if isOwner();
+
+      // Create: any authenticated visitor creating their own unread session
+      allow create: if isAuthenticated() &&
+        isValidDocId(sessionId) &&
+        uidUnchanged() &&
+        isValidChatSession(request.resource.data) &&
+        request.resource.data.status == 'unread' &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time;
+
+      // Update: owner status triage OR visitor continuing an unarchived session
+      allow update: if isValidOwnerSessionUpdate() || isValidVisitorSessionUpdate();
+
+      // Delete: owner only
+      allow delete: if isOwner();
+
+      // -------------------------------------------------------------
+      // Subcollection: Append-only chat messages per session
+      // -------------------------------------------------------------
+      match /messages/{messageId} {
+        // Covers both get and list: owner or the visitor who owns the parent session
+        allow read: if isOwner() || isParentSessionVisitor(sessionId);
+
+        // Create: owning visitor appending a valid message to an unarchived parent session
+        allow create: if isAuthenticated() &&
+          isValidDocId(messageId) &&
+          uidUnchanged() &&
+          canCreateMessageInParentSession(sessionId) &&
+          isValidChatMessage(request.resource.data) &&
+          request.resource.data.createdAt == request.time;
+
+        // Messages are immutable append-only records
+        allow update: if false;
+
+        // Delete: owner only (e.g., when cleaning up a session from the inbox)
+        allow delete: if isOwner();
+      }
+    }
+
+    // ===============================================================
+    // Default Deny Catch-All
+    // ===============================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

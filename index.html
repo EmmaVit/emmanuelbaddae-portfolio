@@ -65,16 +65,58 @@
     </nav>
 
     <div class="drawer-footer">
-      <a href="Emmanuel Brenyah Addae - CV.pdf" data-open-cv-modal class="pill-btn pill-btn-dark" style="width: 100%; justify-content: center;">
-        <i class="fa-regular fa-eye"></i>
-        <span>Preview CV</span>
+      <a href="#contact" class="pill-btn pill-btn-dark drawer-close-trigger" style="width: 100%; justify-content: center;">
+        <span>Let's Talk</span>
+        <span class="arrow-ne">↗</span>
       </a>
-      <a href="Emmanuel Brenyah Addae - CV.pdf" download="Emmanuel Brenyah Addae - CV.pdf" class="pill-btn pill-btn-light" style="width: 100%; justify-content: center;">
-        <i class="fa-solid fa-arrow-down"></i>
-        <span>Download CV</span>
-      </a>
+      <div class="drawer-social-row" aria-label="Social links">
+        <a href="https://github.com/AddEmma" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub" title="GitHub">
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/emmanuel-addae-756894231" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn" title="LinkedIn">
+          <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+        </a>
+        <a href="mailto:addaebemmanuel@gmail.com" class="social-pill" aria-label="Email Me" title="Email Me">
+          <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+        </a>
+      </div>
     </div>
   </aside>
+
+  <!-- Fixed Top Editorial Navbar (Always Pinned on Scroll) -->
+  <header class="editorial-navbar" id="navbar">
+    <a href="#contact" class="status-pill">
+      <span class="status-dot"></span>
+      <span>Available for New Project</span>
+    </a>
+
+    <nav class="editorial-nav-links" aria-label="Primary Navigation">
+      <a href="#work" class="ed-nav-link">Work <span class="nav-count">[8]</span></a>
+      <a href="#service" class="ed-nav-link">Service <span class="nav-count">[4]</span></a>
+      <a href="#experience" class="ed-nav-link">Experience <span class="nav-count">[4]</span></a>
+      <a href="#credentials" class="ed-nav-link">Skills <span class="nav-count">[6]</span></a>
+      <a href="#contact" class="ed-nav-link">Contact</a>
+    </nav>
+
+    <div class="editorial-nav-actions">
+      <button class="icon-pill-btn" id="portraitToggle" title="Switch Portrait Filter (Editorial Spotlight vs Full Studio Color)" aria-label="Toggle portrait color effect">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <span class="btn-tiny-label" id="portraitModeLabel">Spotlight</span>
+      </button>
+      <button class="icon-pill-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle light and dark theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <a href="#contact" class="pill-btn pill-btn-dark magnetic-btn">
+        <span>Let's Talk</span>
+        <span class="arrow-ne">↗</span>
+      </a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
 
   <!-- Main Page Wrapper -->
   <div class="page-shell">
@@ -85,41 +127,6 @@
     <section id="home" class="editorial-frame hero-frame reveal-frame">
       <div class="frame-inner hero-inner">
 
-        <!-- Top Editorial Navbar inside Frame (sticky on scroll) -->
-        <header class="editorial-navbar" id="navbar">
-          <a href="#contact" class="status-pill">
-            <span class="status-dot"></span>
-            <span>Available for New Project</span>
-          </a>
-
-          <nav class="editorial-nav-links" aria-label="Primary Navigation">
-            <a href="#work" class="ed-nav-link">Work <span class="nav-count">[8]</span></a>
-            <a href="#service" class="ed-nav-link">Service <span class="nav-count">[4]</span></a>
-            <a href="#experience" class="ed-nav-link">Experience <span class="nav-count">[4]</span></a>
-            <a href="#credentials" class="ed-nav-link">Skills <span class="nav-count">[6]</span></a>
-            <a href="#contact" class="ed-nav-link">Contact</a>
-          </nav>
-
-          <div class="editorial-nav-actions">
-            <button class="icon-pill-btn" id="portraitToggle" title="Switch Portrait Filter (Editorial Spotlight vs Full Studio Color)" aria-label="Toggle portrait color effect">
-              <i class="fa-solid fa-wand-magic-sparkles"></i>
-              <span class="btn-tiny-label" id="portraitModeLabel">Spotlight</span>
-            </button>
-            <button class="icon-pill-btn" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle light and dark theme">
-              <i class="fa-solid fa-moon"></i>
-            </button>
-            <a href="#contact" class="pill-btn pill-btn-dark magnetic-btn">
-              <span>Let's Talk</span>
-              <span class="arrow-ne">↗</span>
-            </a>
-            <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
-              <span></span>
-              <span></span>
-              <span></span>
-            </button>
-          </div>
-        </header>
-
         <!-- Giant Split Outline / Solid Display Name -->
         <div class="hero-stage" id="heroStage">
           <div class="hero-marquee-headline" id="heroHeadline" aria-label="Emmanuel Addae">
@@ -127,7 +134,7 @@
             <span class="headline-solid">ADDAE</span>
           </div>
 
-          <!-- Three-Column Hero Composition: Left Bio | Center Portrait | Right Social Pills -->
+          <!-- Asymmetric Hero Composition: Left Bio | Right-Aligned Portrait | Far-Right Icon Rail -->
           <div class="hero-composition">
 
             <!-- Left Column: Role, Value Prop, CTA -->
@@ -146,10 +153,6 @@
                 <a href="#contact" class="pill-btn pill-btn-dark magnetic-btn">
                   <span>Let's collaborate</span>
                   <span class="arrow-ne">↗</span>
-                </a>
-                <a href="Emmanuel Brenyah Addae - CV.pdf" data-open-cv-modal class="pill-btn pill-btn-light magnetic-btn" title="Preview or Download Curriculum Vitae">
-                  <i class="fa-regular fa-eye"></i>
-                  <span>Resume CV</span>
                 </a>
               </div>
 
@@ -172,21 +175,21 @@
               </div>
             </div>
 
-            <!-- Center Column: Cutout Portrait Overlapping Giant Headline -->
+            <!-- Right-Aligned Cutout Portrait Overlapping Giant Headline -->
             <div class="hero-center-portrait" id="portraitContainer">
               <div class="portrait-backdrop-glow"></div>
               <div class="portrait-wrapper" id="portraitWrapper">
                 <!-- Base Editorial Monochrome Layer + Interactive Spotlight Color Layer -->
                 <img
-                  src="Me-cutout.png"
-                  onerror="this.onerror=null; this.src='Me.jpeg';"
+                  src="Me-cutout.png?v=2"
+                  onerror="this.onerror=null; this.src='Me.jpeg?v=2';"
                   alt="Emmanuel Brenyah Addae — Mobile and Software Engineer"
                   class="portrait-img portrait-base"
                   draggable="false"
                 >
                 <img
-                  src="Me-cutout.png"
-                  onerror="this.onerror=null; this.src='Me.jpeg';"
+                  src="Me-cutout.png?v=2"
+                  onerror="this.onerror=null; this.src='Me.jpeg?v=2';"
                   alt=""
                   aria-hidden="true"
                   class="portrait-img portrait-color-reveal"
@@ -196,23 +199,16 @@
               </div>
             </div>
 
-            <!-- Right Column: Floating Social & Platform Pill Stack (Dribbble Shot 1) -->
-            <div class="hero-right-socials reveal-up">
-              <a href="https://github.com/AddEmma" target="_blank" rel="noopener noreferrer" class="social-pill magnetic-btn">
-                <i class="fa-brands fa-github"></i>
-                <span>GitHub</span>
+            <!-- Far-Right Column: Vertical Icon-Only Social Rail -->
+            <div class="hero-right-socials reveal-up" aria-label="Social links">
+              <a href="https://github.com/AddEmma" target="_blank" rel="noopener noreferrer" class="social-pill magnetic-btn" aria-label="GitHub" title="GitHub">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
               </a>
-              <a href="https://www.linkedin.com/in/emmanuel-addae-756894231" target="_blank" rel="noopener noreferrer" class="social-pill magnetic-btn">
-                <i class="fa-brands fa-linkedin-in"></i>
-                <span>LinkedIn</span>
+              <a href="https://www.linkedin.com/in/emmanuel-addae-756894231" target="_blank" rel="noopener noreferrer" class="social-pill magnetic-btn" aria-label="LinkedIn" title="LinkedIn">
+                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
               </a>
-              <a href="Emmanuel Brenyah Addae - CV.pdf" data-open-cv-modal class="social-pill magnetic-btn" title="Preview or Download CV">
-                <i class="fa-regular fa-file-lines"></i>
-                <span>PDF Resume</span>
-              </a>
-              <a href="mailto:addaebemmanuel@gmail.com" class="social-pill magnetic-btn">
-                <i class="fa-regular fa-envelope"></i>
-                <span>Email Me</span>
+              <a href="mailto:addaebemmanuel@gmail.com" class="social-pill magnetic-btn" aria-label="Email Me" title="Email Me">
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
               </a>
             </div>
 
@@ -1076,8 +1072,8 @@
         <!-- Expandable / Interactive Contact Studio (Form + Direct Channels) -->
         <div class="contact-studio-grid" id="contactStudio">
           <div class="contact-direct-card">
-            <h3>Direct Channels &amp; Resumes</h3>
-            <p>Prefer instant outreach? Reach me directly via email, phone, or grab my latest CV below.</p>
+            <h3>Direct Channels</h3>
+            <p>Prefer instant outreach? Reach me directly via email, phone, or WhatsApp anytime.</p>
 
             <div class="direct-channel-list">
               <a href="mailto:addaebemmanuel@gmail.com" class="direct-channel-item">
@@ -1105,17 +1101,6 @@
                   <strong>Takoradi &amp; Wa, Ghana (Remote &amp; On-Site Ready)</strong>
                 </div>
               </div>
-            </div>
-
-            <div class="cv-download-row">
-              <a href="Emmanuel Brenyah Addae - CV.pdf" data-open-cv-modal class="pill-btn pill-btn-dark" style="flex:1; justify-content:center;">
-                <i class="fa-regular fa-eye"></i>
-                <span>Preview CV</span>
-              </a>
-              <a href="Emmanuel Brenyah Addae - CV.pdf" download="Emmanuel Brenyah Addae - CV.pdf" class="pill-btn pill-btn-light" style="flex:1; justify-content:center;">
-                <i class="fa-solid fa-arrow-down"></i>
-                <span>Download CV</span>
-              </a>
             </div>
           </div>
 
@@ -1153,7 +1138,7 @@
         <!-- Bottom Signature Identity & Social Pill Bar (Dribbble Shot 5) -->
         <footer class="signature-pill-footer">
           <a href="#home" class="identity-pill magnetic-btn">
-            <img src="Me.jpeg" alt="Emmanuel Addae" class="identity-avatar">
+            <img src="Me.jpeg?v=2" alt="Emmanuel Addae" class="identity-avatar">
             <span>Emmanuel Addae</span>
           </a>
 
@@ -1167,11 +1152,6 @@
             <span>LinkedIn</span>
           </a>
 
-          <a href="Emmanuel Brenyah Addae - CV.pdf" data-open-cv-modal class="footer-social-pill magnetic-btn" title="Preview or Download CV">
-            <i class="fa-regular fa-file-pdf"></i>
-            <span>Resume PDF</span>
-          </a>
-
           <a href="mailto:addaebemmanuel@gmail.com" class="footer-social-pill magnetic-btn">
             <i class="fa-regular fa-envelope"></i>
             <span>Email</span>
@@ -1180,7 +1160,13 @@
 
         <div class="copyright-bar">
           <span>&copy; <span id="currentYear"></span> Emmanuel Brenyah Addae (AddEmma).</span>
-          <a href="#home" class="back-top-inline">Back to top ↑</a>
+          <div class="copyright-actions">
+            <button type="button" class="owner-inbox-trigger" id="openOwnerInboxBtn" title="Owner Chat Inbox (Sign in as Emmanuel)">
+              <i class="fa-solid fa-lock"></i>
+              <span>Owner Inbox</span>
+            </button>
+            <a href="#home" class="back-top-inline">Back to top ↑</a>
+          </div>
         </div>
 
       </div>
@@ -1239,67 +1225,221 @@
     </figure>
   </div>
 
-  <!-- ========================================================================
-       CV WEB PREVIEW & DOWNLOAD MODAL
-       ======================================================================== -->
-  <div class="case-modal-backdrop cv-modal-backdrop" id="cvModalBackdrop" aria-hidden="true">
-    <div class="case-modal cv-modal" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle">
-      <div class="cv-modal-header">
-        <div class="cv-modal-title-group">
-          <span class="work-badge">CURRICULUM VITAE</span>
-          <h3 id="cvModalTitle">Emmanuel Brenyah Addae — CV</h3>
-        </div>
-        <div class="cv-modal-actions">
-          <a href="Emmanuel Brenyah Addae - CV.pdf" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn-light cv-header-btn" title="Open full PDF in a new browser tab">
-            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            <span>Full Preview</span>
-          </a>
-          <a href="Emmanuel Brenyah Addae - CV.pdf" download="Emmanuel Brenyah Addae - CV.pdf" class="pill-btn pill-btn-dark cv-header-btn" title="Download PDF file">
-            <i class="fa-solid fa-arrow-down"></i>
-            <span>Download</span>
-          </a>
-          <button class="case-modal-close" id="cvModalClose" aria-label="Close CV preview">✕</button>
-        </div>
-      </div>
-
-      <div class="cv-modal-viewer">
-        <!-- Interactive Native PDF Viewer (Desktop & Tablet) -->
-        <iframe
-          id="cvModalIframe"
-          data-src="Emmanuel Brenyah Addae - CV.pdf#view=FitH"
-          title="Emmanuel Brenyah Addae Curriculum Vitae Preview"
-          class="cv-pdf-iframe"
-        ></iframe>
-
-        <!-- Crisp High-DPI Paper Sheet Preview (Mobile Browsers where PDF iframes clip) -->
-        <div class="cv-mobile-sheet">
-          <img
-            src="cv-preview.png"
-            alt="Preview of Emmanuel Brenyah Addae Curriculum Vitae"
-            loading="lazy"
-          >
-        </div>
-      </div>
-
-      <div class="cv-modal-footer">
-        <a href="Emmanuel Brenyah Addae - CV.pdf" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn-light" style="flex: 1; justify-content: center;">
-          <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          <span>Preview in Tab</span>
-        </a>
-        <a href="Emmanuel Brenyah Addae - CV.pdf" download="Emmanuel Brenyah Addae - CV.pdf" class="pill-btn pill-btn-dark" style="flex: 1; justify-content: center;">
-          <i class="fa-solid fa-arrow-down"></i>
-          <span>Download PDF</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
   <!-- Floating Back to Top Button -->
   <button class="back-to-top" id="backToTop" aria-label="Back to top">
     <i class="fa-solid fa-arrow-up"></i>
   </button>
 
+  <!-- ========================================================================
+       FLOATING AI PORTFOLIO CHATBOT LAUNCHER & WIDGET (Emmanuel AI)
+       ======================================================================== -->
+  <button
+    type="button"
+    class="ai-chat-launcher"
+    id="aiChatLauncher"
+    aria-label="Chat with Emmanuel's AI assistant"
+    aria-expanded="false"
+    aria-controls="aiChatWidget"
+  >
+    <span class="ai-launcher-avatar">
+      <img src="Me.jpeg?v=2" alt="" aria-hidden="true">
+      <span class="ai-launcher-online" aria-hidden="true"></span>
+    </span>
+    <span class="ai-launcher-label">Chat bot</span>
+    <span class="ai-launcher-close-icon" aria-hidden="true"><i class="fa-solid fa-xmark"></i></span>
+  </button>
+
+  <section
+    class="ai-chat-widget"
+    id="aiChatWidget"
+    role="dialog"
+    aria-label="Chat with Emmanuel AI"
+    aria-hidden="true"
+  >
+    <div class="ai-chat-header">
+      <div class="ai-chat-identity">
+        <div class="ai-chat-avatar">
+          <img src="Me.jpeg?v=2" alt="Emmanuel AI">
+          <span class="ai-chat-status-dot" aria-hidden="true"></span>
+        </div>
+        <div class="ai-chat-identity-text">
+          <h3>Emmanuel AI</h3>
+          <p>AI · On Emmanuel's behalf</p>
+        </div>
+      </div>
+
+      <div class="ai-chat-header-actions">
+        <button type="button" class="ai-head-pill" id="aiVisitorInfoToggle" title="Optionally share your name & email so Emmanuel can follow up">
+          <i class="fa-regular fa-id-card"></i>
+          <span>Your info</span>
+        </button>
+        <button type="button" class="ai-head-icon" id="aiChatNew" title="Start a new chat" aria-label="Start a new chat">
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
+        <button type="button" class="ai-head-icon" id="aiChatClose" title="Close chat" aria-label="Close chat">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Optional Visitor Name / Email Strip -->
+    <div class="ai-visitor-info-bar" id="aiVisitorInfoBar" hidden>
+      <p>Optional — share your contact details so Emmanuel can follow up directly:</p>
+      <div class="ai-visitor-info-inputs">
+        <input type="text" id="aiVisitorName" placeholder="Your name" maxlength="80" autocomplete="name">
+        <input type="email" id="aiVisitorEmail" placeholder="Your email" maxlength="120" autocomplete="email">
+        <button type="button" class="pill-btn pill-btn-dark ai-info-save-btn" id="aiVisitorInfoSave">Save</button>
+      </div>
+    </div>
+
+    <!-- Scrollable Messages Stream -->
+    <div class="ai-chat-messages" id="aiChatMessages" aria-live="polite"></div>
+
+    <!-- Quick Starter Questions -->
+    <div class="ai-quick-prompts" id="aiQuickPrompts">
+      <button type="button" class="ai-prompt-chip" data-prompt="Tell me about Emmanuel's Flutter & offline-first experience">Flutter &amp; Vitara experience</button>
+      <button type="button" class="ai-prompt-chip" data-prompt="What apps has Emmanuel published on Google Play?">Live Google Play apps</button>
+      <button type="button" class="ai-prompt-chip" data-prompt="What services and tech stack does Emmanuel offer?">Skills &amp; services</button>
+      <button type="button" class="ai-prompt-chip" data-prompt="Is Emmanuel available for remote work or a new project? How can I hire him?">Hire / Availability</button>
+    </div>
+
+    <!-- Chat Composer -->
+    <form class="ai-chat-composer" id="aiChatForm">
+      <textarea
+        id="aiChatInput"
+        rows="1"
+        maxlength="1200"
+        placeholder="Ask anything about Emmanuel..."
+        aria-label="Message Emmanuel AI"
+        required
+      ></textarea>
+      <button type="submit" class="ai-send-btn" id="aiChatSend" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </form>
+  </section>
+
+  <!-- ========================================================================
+       PRIVATE OWNER CHAT INBOX (Google Auth Protected — addaebemmanuel@gmail.com)
+       ======================================================================== -->
+  <div class="case-modal-backdrop owner-inbox-backdrop" id="ownerInboxBackdrop" aria-hidden="true">
+    <div class="case-modal owner-inbox-modal" role="dialog" aria-modal="true" aria-labelledby="ownerInboxTitle">
+      <div class="inbox-topbar">
+        <div class="inbox-topbar-title">
+          <span class="work-badge"><i class="fa-solid fa-shield-halved"></i> OWNER INBOX</span>
+          <h3 id="ownerInboxTitle">Visitor AI Conversations</h3>
+        </div>
+        <button type="button" class="case-modal-close" id="ownerInboxClose" aria-label="Close owner inbox">✕</button>
+      </div>
+
+      <!-- Locked Sign-In Screen -->
+      <div class="inbox-lock-view" id="inboxLockView">
+        <div class="inbox-lock-card">
+          <div class="inbox-lock-icon"><i class="fa-solid fa-lock"></i></div>
+          <h4>Private Portfolio Chat Logs</h4>
+          <p>
+            Every visitor conversation with <strong>Emmanuel AI</strong> is stored securely in Cloud Firestore.
+            Sign in with your verified owner Google account (<code>addaebemmanuel@gmail.com</code>) to read transcripts and leads.
+          </p>
+          <button type="button" class="pill-btn pill-btn-dark inbox-google-btn" id="inboxGoogleSignInBtn">
+            <i class="fa-brands fa-google"></i>
+            <span>Sign in with Google</span>
+          </button>
+          <div class="form-status-banner is-error" id="inboxAuthError" hidden></div>
+        </div>
+      </div>
+
+      <!-- Unlocked Owner Dashboard -->
+      <div class="inbox-dashboard-view" id="inboxDashboardView" hidden>
+        <div class="inbox-account-strip">
+          <div class="inbox-account-badge">
+            <span class="status-dot"></span>
+            <span id="inboxOwnerEmail">addaebemmanuel@gmail.com</span>
+          </div>
+          <button type="button" class="pill-btn pill-btn-light inbox-signout-btn" id="inboxSignOutBtn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Sign Out</span>
+          </button>
+        </div>
+
+        <!-- KPI Stats Strip -->
+        <div class="inbox-stats-grid">
+          <div class="inbox-stat-card">
+            <strong id="inboxStatTotal">0</strong>
+            <span>Conversations</span>
+          </div>
+          <div class="inbox-stat-card">
+            <strong id="inboxStatUnread">0</strong>
+            <span>Unread</span>
+          </div>
+          <div class="inbox-stat-card">
+            <strong id="inboxStatMessages">0</strong>
+            <span>Total Messages</span>
+          </div>
+          <div class="inbox-stat-card">
+            <strong id="inboxStatLeads">0</strong>
+            <span>Shared Contact</span>
+          </div>
+        </div>
+
+        <!-- Filter Tabs & Search -->
+        <div class="inbox-controls">
+          <div class="inbox-filter-tabs" role="tablist" aria-label="Filter conversations">
+            <button type="button" class="inbox-filter-btn active" data-inbox-filter="all">Active</button>
+            <button type="button" class="inbox-filter-btn" data-inbox-filter="unread">Unread</button>
+            <button type="button" class="inbox-filter-btn" data-inbox-filter="leads">With Contact</button>
+            <button type="button" class="inbox-filter-btn" data-inbox-filter="archived">Archived</button>
+          </div>
+          <div class="inbox-search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="inboxSearchInput" placeholder="Search visitors, emails, or messages...">
+          </div>
+        </div>
+
+        <!-- Two-Pane Thread List + Live Transcript Viewer -->
+        <div class="inbox-split-layout" id="inboxSplitLayout">
+          <div class="inbox-session-list" id="inboxSessionList"></div>
+
+          <div class="inbox-detail-column">
+            <div class="inbox-detail-empty" id="inboxDetailEmpty">
+              <i class="fa-regular fa-comment-dots"></i>
+              <p>Select a conversation on the left to inspect the full visitor transcript.</p>
+            </div>
+
+            <div class="inbox-detail-pane" id="inboxDetailPane" hidden>
+              <div class="inbox-detail-header">
+                <div class="inbox-detail-title-row">
+                  <button type="button" class="inbox-back-btn" id="inboxDetailBack" aria-label="Back to conversation list">
+                    <i class="fa-solid fa-arrow-left"></i>
+                  </button>
+                  <div>
+                    <h4 id="inboxDetailName">Visitor</h4>
+                    <div class="inbox-detail-meta" id="inboxDetailMeta"></div>
+                  </div>
+                </div>
+                <div class="inbox-detail-actions">
+                  <button type="button" class="inbox-action-btn" id="inboxToggleReadBtn"></button>
+                  <button type="button" class="inbox-action-btn" id="inboxToggleArchiveBtn"></button>
+                  <button type="button" class="inbox-action-btn" id="inboxExportBtn" title="Export transcript as text file">
+                    <i class="fa-solid fa-download"></i> <span>Export</span>
+                  </button>
+                  <button type="button" class="inbox-action-btn is-danger" id="inboxDeleteBtn" title="Delete conversation">
+                    <i class="fa-regular fa-trash-can"></i> <span>Delete</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="inbox-detail-transcript" id="inboxDetailTranscript"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Main Interactive Script -->
   <script src="script.js"></script>
+  <!-- AI Portfolio Assistant & Private Owner Chat Inbox -->
+  <script type="module" src="portfolio-ai.js"></script>
 </body>
 </html>
