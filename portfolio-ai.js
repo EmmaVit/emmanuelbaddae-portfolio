@@ -1078,12 +1078,12 @@ function initOwnerChatInbox() {
 
     try {
       const provider = new GoogleAuthProvider();
-      provider.setCustomParameters({ prompt: 'select_account', login_hint: OWNER_EMAIL });
+      provider.setCustomParameters({ prompt: 'select_account' });
       const result = await signInWithPopup(auth, provider);
 
       if (!isOwnerUser(result.user)) {
         await signOut(auth);
-        showAuthError(`Access restricted to ${OWNER_EMAIL}. You signed in as ${result.user.email || 'another account'}.`);
+        showAuthError('Access restricted. This inbox is private to the portfolio owner.');
       } else {
         showOwnerDashboard(result.user);
       }
